@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/city.py": { "includeFiles": "assets/{activity.json,houses.webp,tug.webp}", "maxDuration": 10 }
+  },
+  "rewrites": [
+    { "source": "/city.svg", "destination": "/api/city" },
+    { "source": "/compact.svg", "destination": "/api/city?compact=1" }
+  ]
+}

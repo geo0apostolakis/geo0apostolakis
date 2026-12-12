@@ -1,107 +1,101 @@
-<img src="banner.svg" alt="George Apostolakis" width="100%">
+<a href="https://georgeapostolakis.com"><img src="banner.svg" width="100%" alt="George Apostolakis, Athens, Greece. A paper plane loops over the Acropolis."></a>
 
-I'm 15 and I live in Athens. I build AI software and web products end to end, and I invest in the companies building the AI stack.
+### <a href="https://bargain-io.rork.app"><img src="assets/silver.svg" width="25" alt="" align="absmiddle"></a> We took 2nd place out of 18 teams at Commit Athens 2
 
-![TypeScript](https://img.shields.io/badge/TypeScript-141110?style=flat-square&logo=typescript&logoColor=FF8A2A)
-![Python](https://img.shields.io/badge/Python-141110?style=flat-square&logo=python&logoColor=FF8A2A)
-![Next.js](https://img.shields.io/badge/Next.js-141110?style=flat-square&logo=nextdotjs&logoColor=FF8A2A)
-![React](https://img.shields.io/badge/React-141110?style=flat-square&logo=react&logoColor=FF8A2A)
-![Node.js](https://img.shields.io/badge/Node.js-141110?style=flat-square&logo=nodedotjs&logoColor=FF8A2A)
-![Supabase](https://img.shields.io/badge/Supabase-141110?style=flat-square&logo=supabase&logoColor=FF8A2A)
-![Postgres](https://img.shields.io/badge/Postgres-141110?style=flat-square&logo=postgresql&logoColor=FF8A2A)
-![Claude Code](https://img.shields.io/badge/Claude_Code-141110?style=flat-square&logo=anthropic&logoColor=FF8A2A)
-![n8n](https://img.shields.io/badge/n8n-141110?style=flat-square&logo=n8n&logoColor=FF8A2A)
-![Vercel](https://img.shields.io/badge/Vercel-141110?style=flat-square&logo=vercel&logoColor=FF8A2A)
+A friend and I built [Liar Liar Price on Fire](https://bargain-io.rork.app) in three hours at the hackathon. You haggle out loud with Kostas over a €30 umbrella. Laugh at your own "final offer" and he knows you're bluffing.
 
-Right now I'm starting my next company, in AI security, and open-sourcing the tools I built along the way.
+### <a href="https://poomly.app"><img src="assets/poomly.png" width="25" alt="" align="absmiddle"></a> I'm building [Poomly](https://poomly.app), my own taekwondo app
 
----
+I want to film my form on my phone and see which moves would cost me points before I take my next belt test.
 
-### Net Worth Tracker · one number for everything I own
+<a href="api/city.py">
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/compact.svg">
+    <img width="100%" src="assets/city.svg" alt="My GitHub activity over the past year. Each house is a day I contributed. Taller buildings mark busier days.">
+  </picture>
+</a>
 
-[![source](https://img.shields.io/badge/source-networth--tracker-FF6A00?style=flat-square&labelColor=141110)](https://github.com/geo0apostolakis/networth-tracker)
-[![size](https://img.shields.io/badge/TypeScript-14.7k_lines-141110?style=flat-square&labelColor=141110&color=2A2420)](https://github.com/geo0apostolakis/networth-tracker)
-[![license](https://img.shields.io/badge/license-MIT-141110?style=flat-square&labelColor=141110&color=2A2420)](https://github.com/geo0apostolakis/networth-tracker/blob/main/LICENSE)
+## Open source
 
-The dashboard I run my own money on. Bank, broker, cash and crypto each stay in their own currency and are converted with live FX into one net-worth line.
+### [Net Worth Tracker](https://github.com/geo0apostolakis/networth-tracker)
 
-- It syncs on its own. Revolut comes in over Open Banking (Enable Banking, 90-day consent, the bank is asked at most every 4 hours), broker positions over the Freedom24 API, and watch-only wallets from public RPCs on Bitcoin, Solana and eight EVM chains. Nothing in it holds a key that can move money.
-- The whole state is one JSON row in Postgres. Every write carries a state version, so a tab still open on an older build gets a 409 instead of overwriting a newer save.
-- The PDF statement a card app exports is parsed into a ledger, and merchant rules sort it into spending categories. A hand edit always beats a rule.
-- A wallet map pulls every transfer and drops spam such as zero-value moves and fake tickers. It also catches address poisoning, meaning any counterparty that shares the first four and last four hex characters with one of your own wallets.
-- Two auth layers. The proxy only redirects; every API route checks the session again by itself. Login is a passkey or a password, ten wrong passwords in 15 minutes close password sign-in, and both tables run RLS with no policies, so a leaked anon key reads nothing.
-- It is single-user by design, one deployment per person. There is no test suite yet.
+I use this to track my own money. My bank, broker, cash and crypto balances stay in their original currencies. Live exchange rates bring them together in one chart.
 
-**[Source](https://github.com/geo0apostolakis/networth-tracker)**
+<details>
+<summary>How it syncs accounts and handles conflicting edits</summary>
 
----
+- Revolut syncs through Enable Banking with 90 days of consent and at least four hours between bank requests. The Freedom24 API supplies broker positions. Read-only wallets use public endpoints for Bitcoin, Solana and eight EVM chains.
+- The app stores one versioned JSON row in Postgres. If I leave a tab open, save a change elsewhere and come back, the old tab gets a `409` instead of overwriting the newer save.
+- It turns card statements into a ledger. I can correct a category by hand and that choice takes priority over the merchant rules.
+- The wallet map filters out zero-value transfers and fake tickers. It also flags addresses that share their first four and last four characters with one of mine.
+- Each API route checks the session. I use a passkey or password. Ten failed attempts in 15 minutes lock password sign-in. Both tables have row-level security enabled with no policies.
+- Each person runs their own deployment. There's no test suite yet.
 
-### AI Command Center · three AI agents for a US tax firm
+[TypeScript source](https://github.com/geo0apostolakis/networth-tracker) · [MIT license](https://github.com/geo0apostolakis/networth-tracker/blob/main/LICENSE)
 
-[![source](https://img.shields.io/badge/source-ai--command--center-FF6A00?style=flat-square&labelColor=141110)](https://github.com/geo0apostolakis/ai-command-center)
-[![stack](https://img.shields.io/badge/Express-Pinecone_·_Microsoft_Graph-141110?style=flat-square&labelColor=141110&color=2A2420)](https://github.com/geo0apostolakis/ai-command-center)
-[![license](https://img.shields.io/badge/license-MIT-141110?style=flat-square&labelColor=141110&color=2A2420)](https://github.com/geo0apostolakis/ai-command-center/blob/main/LICENSE)
+</details>
 
-I built it in June 2026 for a live sales demo with the head of operations of a US CPA firm. The firm and every client in the repo are placeholders.
+### [AI Command Center](https://github.com/geo0apostolakis/ai-command-center)
 
-- The Librarian answers tax questions from the firm's own documents. They are cut into chunks of up to 150 words, embedded and stored in Pinecone. A question searches three namespaces (tax law, IRS guidance, client memory), and the best four hits go into the prompt as numbered sources the answer has to cite.
-- The Sorter reads the first 3,000 characters of an incoming PDF and must answer with strict JSON naming one of 14 document types, the client, the tax year and a confidence. The file is then filed under client, year and type. An answer that is not valid JSON sends the file to review instead of a guessed folder.
-- The Newsletter turns one plain-English instruction into targeting rules (entity types, services, states). Code applies those rules to the client list, so the model never picks recipients directly, and each matching client gets its own email written from its profile.
-- Those emails are created as Outlook drafts through Microsoft Graph and are never sent by the app. A person reads them and presses send.
-- Demo mode runs the whole dashboard with canned answers and no API keys, which is how the sales call ran without depending on the network.
-- The repo lists its limits. There is no login, so it listens on localhost only, citation page numbers are estimates, and a newsletter rule that matches nobody falls back to every client.
+I built this for a sales demo in June 2026. Three agents answer tax questions with citations, file PDFs and draft emails in Outlook. The firm and all the client records in the demo are fictional.
 
-**[Source](https://github.com/geo0apostolakis/ai-command-center)**
+<details>
+<summary>Where the model makes decisions and where the code takes over</summary>
 
----
+- The Librarian splits documents into chunks of up to 150 words and indexes them in Pinecone. It searches tax law, IRS guidance and client records, then cites the best four matches in its answer.
+- The Sorter reads the first 3,000 characters of each PDF. It returns the client, the tax year and one of 14 document types as JSON. If the result fails validation, the document goes to review.
+- The Newsletter agent turns an instruction into targeting rules. Code chooses the recipients. Microsoft Graph creates an Outlook draft for each person. A human checks the drafts and sends them.
+- I ran the demo with sample answers so it would work without a network connection or API keys. The app only listens on localhost because it has no login. Citation page numbers are estimates. If a newsletter rule matches nobody, it falls back to everyone, so check the draft list.
 
-### Handoff · send a tokenized stock to a GitHub or X handle
+[Express source](https://github.com/geo0apostolakis/ai-command-center) · [MIT license](https://github.com/geo0apostolakis/ai-command-center/blob/main/LICENSE)
 
-[![source](https://img.shields.io/badge/source-handoff-FF6A00?style=flat-square&labelColor=141110)](https://github.com/geo0apostolakis/handoff)
-[![stack](https://img.shields.io/badge/Next.js_16-viem_·_Privy_·_Postgres-141110?style=flat-square&labelColor=141110&color=2A2420)](https://github.com/geo0apostolakis/handoff)
-[![license](https://img.shields.io/badge/license-MIT-141110?style=flat-square&labelColor=141110&color=2A2420)](https://github.com/geo0apostolakis/handoff/blob/main/LICENSE)
+</details>
 
-Type a handle, pick a stock, send. The recipient needs no account, no seed phrase, and may not know the app exists.
+### [Handoff](https://github.com/geo0apostolakis/handoff)
 
-- On send, the server pregenerates a wallet for the recipient through Privy's API. Whenever they sign in with that GitHub or X account, the wallet is already theirs, with no claim transaction.
-- Wallets are bound to the platform's permanent numeric user id, never to the handle. `@torvalds` can be renamed or sold; GitHub user `1024025` cannot. A `unique (platform, platform_user_id)` constraint in the schema enforces it.
-- The sender never logs in or signs anything through the app. The server reads the recipient wallet's balance as a baseline, returns the address and a QR code, and credits the send once the on-chain balance delta covers the amount.
-- The README states what having no sender login costs. The app cannot know who paid, and two identical requests share one deposit address and race for it.
-- X handles resolve through the official API when a token is set, otherwise through a public mirror. The resolver refuses unless the screen name that comes back matches the one asked for and the id is numeric.
+A prototype for sending a tokenized stock to a GitHub or X handle. The recipient can sign in later, even if they didn't have a wallet when you sent it.
 
-**[Source](https://github.com/geo0apostolakis/handoff)**
+<details>
+<summary>What happens if the recipient changes their username</summary>
 
----
+- The server looks up the permanent account ID and asks Privy to create a wallet for it. A unique constraint on the platform and ID keeps the wallet tied to the same person through a rename.
+- The recipient signs in with the original account to access the wallet. There's no separate claim transaction.
+- The sender gets a QR code and an address. The server checks the balance before and after the transfer. Without a sender login it can't tell who paid, so two identical requests can race for the same deposit.
+- For X, the resolver uses the official API when configured and a public mirror otherwise. It checks that the returned handle matches and the account ID is numeric.
 
-### SAC Capital · AI agents that trade US stocks (hackathon, team of three)
+[Next.js source](https://github.com/geo0apostolakis/handoff) · [MIT license](https://github.com/geo0apostolakis/handoff/blob/main/LICENSE)
 
-[![hackathon](https://img.shields.io/badge/DoraHacks-Turing_Test_Hackathon_2026-FF6A00?style=flat-square&labelColor=141110)](https://github.com/nikolas-sapa/sac-capital)
-[![tests](https://img.shields.io/badge/tests-790-141110?style=flat-square&labelColor=141110&color=2A2420)](https://github.com/nikolas-sapa/sac-capital)
-[![mode](https://img.shields.io/badge/mode-paper_trading-141110?style=flat-square&labelColor=141110&color=2A2420)](https://sapa-fund.vercel.app)
+</details>
 
-Built for the AI Alpha & Data track with [Nikolas Sapalidis](https://github.com/nikolas-sapa) (lead developer) and Ilias Konstantakopoulos (safety features and stock research). I funded the project, including its on-chain deployment, and worked on the investment strategy and the build decisions with the team.
+### [SAC Capital](https://github.com/nikolas-sapa/sac-capital)
 
-- Claude agents trade with no human in the loop. An event screen feeds a Haiku pre-filter, a Sonnet bull case, a second Sonnet arguing against it, and then an auditor.
-- A risk kernel sizes every position at quarter Kelly, with caps of 25% per name and 35% per sector, a correlation gate on 90 days of real returns, a 5% daily loss halt and a 15% drawdown breaker. New entries are blocked from 24 hours before to 2 hours after FOMC, CPI and NFP releases, while exits stay allowed.
-- Each decision is serialised as canonical JSON, hashed with SHA-256 to a `bytes32` and recorded on Mantle. The dashboard recomputes the hash in the browser, so anyone can check that the on-chain record matches what the AI decided.
-- Paper trading only. A live order is refused unless three separate switches are all set.
-- In week six the six open positions were up about $3,980 combined on a $100k paper account, five of them green. That is paper money, and the biggest percentage winners were on positions of about $5.
+Our team built a paper trading system for the 2026 Turing Test Hackathon. I worked on the investment strategy and funded the Mantle deployment. [Nikolas Sapalidis](https://github.com/nikolas-sapa) led development and Ilias Konstantakopoulos worked on safety and stock research.
 
-**[Live](https://sapa-fund.vercel.app)** · **[Source](https://github.com/nikolas-sapa/sac-capital)**
+<details>
+<summary>How we checked what the agents decided</summary>
 
----
+- A Haiku model screens events. Two Sonnet agents argue opposite sides of the trade before an auditor reviews it.
+- The code sizes positions at quarter Kelly, caps exposure at 25% per stock and 35% per sector, and checks 90 days of returns for correlation. It halts at a 5% daily loss or a 15% drawdown. It blocks entries from 24 hours before to two hours after FOMC, CPI and NFP releases.
+- Each decision becomes a SHA-256 hash on Mantle. The dashboard recomputes it in the browser so you can check the original decision against the record.
+- We used a $100,000 paper account. In week six, five of six open positions were up, with about $3,980 in combined unrealized gains. Some of the biggest percentage gains came from positions worth about $5.
 
-Earlier I built two landing pages with Supabase waitlists for an AI LinkedIn reviewer, [LinkSense AI](https://github.com/geo0apostolakis/LinkSense-AI) and [FixMyLinkedIn](https://github.com/geo0apostolakis/FixMyLinkedIn).
+[Team repository](https://github.com/nikolas-sapa/sac-capital)
 
+</details>
 
-```text
-$ cat how-i-build.txt
-  agents   Claude Code with my own skills; several agents on one repo in parallel
-  verify   tests and end-to-end checks against the real APIs before I call it done
-  ship     Next.js, Supabase and Vercel; idea to live product in days
-  before   a year running an AI automation agency, closed in Oct 2026 to build my own
-```
+I also built the landing pages and Supabase waitlists for [LinkSense AI](https://github.com/geo0apostolakis/LinkSense-AI) and [FixMyLinkedIn](https://github.com/geo0apostolakis/FixMyLinkedIn).
 
-### Links
+## How I got here
+
+<p>
+  <picture>
+    <source media="(max-width: 640px)" srcset="story-mobile.svg">
+    <img src="story.svg" width="100%" alt="Origami in 2020, Python and reselling in 2024, an AI agency in 2025, investing in 2026 and Poomly today.">
+  </picture>
+</p>
+
+I'm 15 and live in Athens. At nine I sold origami to my classmates. I later ran an AI automation agency for a year and closed it in October 2026 to build my own apps. I also invest in the companies behind the AI tools I use.
+
+I write TypeScript and Python. Most of my web apps use Next.js, React, Node.js, Supabase and Postgres. I use Claude Code with my own skills, run n8n workflows and deploy on Vercel.
 
 [georgeapostolakis.com](https://georgeapostolakis.com) · [X @Apostolakis_Geo](https://x.com/Apostolakis_Geo) · [LinkedIn](https://www.linkedin.com/in/apostolakis-george)
