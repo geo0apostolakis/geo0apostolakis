@@ -1,0 +1,13 @@
+*
+!api
+!api/city.py
+!assets
+!assets/activity.json
+!assets/houses.webp
+!assets/tug.webp
+!vercel.json
+**/__pycache__
+**/*.pyc
+.env*
+.git
+.vercel

@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-labelledby="heading description">
+  <title id="heading">George Apostolakis, Athens, Greece</title>
+  <desc id="description">A folded paper plane loops over the lights of the Acropolis. A paper boat crosses the water below.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="900" height="300" rx="18"/></clipPath>
+    <radialGradient id="warm">
+      <stop stop-color="#fff7c0"/>
+      <stop offset=".18" stop-color="#ffbf4a" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ff991c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x2=".15" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#fff9ee"/><stop offset="1" stop-color="#f8e5c4"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" x2=".25" y2="1">
+      <stop stop-color="#fff8d2"/><stop offset=".6" stop-color="#ffb057"/><stop offset="1" stop-color="#ce5523"/>
+    </linearGradient>
+    <linearGradient id="sail" x2="1" y2=".2">
+      <stop stop-color="#a3c6ff"/><stop offset="1" stop-color="#fff4d6"/>
+    </linearGradient>
+    <linearGradient id="trail" x2="1" y2="0">
+      <stop stop-color="#fff2b0" stop-opacity=".1"/><stop offset=".58" stop-color="#fff6c1"/><stop offset="1" stop-color="#ffbd62"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#ffffee"/><stop offset=".2" stop-color="#b5ddff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#609fff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="spark">
+      <circle r="7" fill="url(#halo)"/>
+      <path d="M0 -4Q.4 -.3 3.5 0Q.4 .3 0 4Q-.4 .3 -3.5 0Q-.4 -.3 0 -4" fill="#fff"/>
+    </g>
+    <circle id="lamp" r="13" fill="url(#warm)"/>
+    <mask id="tail" maskUnits="userSpaceOnUse" x="0" y="0" width="660" height="126">
+      <path class="ink" d="{{FLIGHT}}" fill="none" stroke="#fff" stroke-width="5" pathLength="1000" stroke-dasharray="295 1300" stroke-dashoffset="-504"/>
+    </mask>
+    <path id="name" d="{{NAME}}"/>
+    <filter id="shadow" filterUnits="userSpaceOnUse" x="20" y="38" width="420" height="185">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+  </defs>
+  <style>
+    .twinkle { opacity:.66 }
+    .glow { opacity:.23 }
+    .ripple { opacity:.5 }
+    .plane { transform:translate(481px,76px) rotate(-35deg) }
+    .boat { transform:translate(178px,278px) }
+    @media (prefers-reduced-motion:no-preference) {
+      .twinkle { animation:star 5.1s ease-in-out infinite }
+      .glow { animation:lantern 4.2s ease-in-out infinite }
+      .ripple { animation:water 2.8s ease-in-out infinite }
+      .boat { animation:crossing 32s linear -12s infinite }
+      .hull { animation:bob 3.8s ease-in-out infinite }
+      .wake { animation:water 2.8s ease-in-out infinite }
+      @supports (offset-path:path('M0 0 L1 1')) {
+        .plane {
+          transform:none;
+          offset-path:path('{{FLIGHT}}');
+          offset-rotate:auto;
+          offset-anchor:0 0;
+          animation:flight 12s linear -8.9s infinite;
+        }
+        .ink { animation:trace 12s linear -8.9s infinite }
+        .vapor, .plane-paper { animation:dissolve 12s linear -8.9s infinite }
+        .wings { animation:bank 12s linear -8.9s infinite }
+        .keel { animation:tuck 12s linear -8.9s infinite }
+      }
+    }
+    @keyframes flight { from {offset-distance:0%} to {offset-distance:100%} }
+    @keyframes trace { from {stroke-dashoffset:312} to {stroke-dashoffset:-688} }
+    @keyframes dissolve { 0%,100% {opacity:0} 6%,89% {opacity:1} }
+    /* The wings foreshorten as the central fold comes into view on the turn. */
+    @keyframes bank {
+      0% { transform:scale(.62,.44) }
+      37% { transform:scale(.95,.83) }
+      48% { transform:scale(.99,.31) }
+      55% { transform:scale(.84,.72) }
+      66% { transform:scale(.88,.4) }
+      77% { transform:scale(1.05,.86) }
+      93% { transform:scale(.72,.3) }
+      100% { transform:scale(.34,.17) }
+    }
+    @keyframes tuck {
+      0% { transform:scale(.62,.66) }
+      37% { transform:scale(.95,.54) }
+      48% { transform:scale(.99,1) }
+      55% { transform:scale(.84,.54) }
+      66% { transform:scale(.88,.86) }
+      77% { transform:scale(1.05,.64) }
+      93% { transform:scale(.72,.72) }
+      100% { transform:scale(.34,.28) }
+    }
+    @keyframes crossing { from {transform:translate(-29px,278px)} to {transform:translate(335px,273px)} }
+    @keyframes bob {
+      0%,100% {transform:translateY(.8px) rotate(-3deg)}
+      49% {transform:translateY(-.6px) rotate(3deg)}
+    }
+    @keyframes water {
+      0%,100% {opacity:.12;transform:translate(-2px,0)}
+      54% {opacity:.85;transform:translate(2px,1.3px)}
+    }
+    @keyframes star { 0%,100% {opacity:.18} 38% {opacity:.97} 64% {opacity:.36} 78% {opacity:.63} }
+    @keyframes lantern { 0%,100% {opacity:.1} 42% {opacity:.55} 78% {opacity:.28} }
+    @keyframes dock { 0%,80% {opacity:1} 86%,100% {opacity:0} }
+    @media (prefers-reduced-motion:no-preference) {
+      .harbor { animation:dock 32s linear -12s infinite }
+    }
+  </style>
+  <g clip-path="url(#frame)">
+    <rect width="900" height="300" fill="#031643"/>
+    <image width="900" height="300" href="{{SKYLINE}}"/>
+    {{ATMOSPHERE}}
+    <g class="harbor">
+      <g class="boat">
+        <g class="wake" fill="#86caff">
+          <path d="M-32 4l29 -1 9 1 -18 1zM-17 7l19 -1 8 1 -11 1zM-4 10l10 -.4 -8 1.5Z"/>
+        </g>
+        <g class="hull">
+          <path d="M-15 -4L13 -4 7 2 -8 2Z" fill="url(#sail)"/>
+          <path d="M-14 -4L-1 -1 13 -4 7 2 -8 2Z" fill="url(#fold)"/>
+          <path d="M-2 -6L-2 -28 -13 -6Z" fill="url(#sail)"/>
+          <path d="M0 -6L0 -24 9 -7Z" fill="url(#paper)"/>
+          <path d="M-2 -29L-8 -27 -2 -26Z" fill="#ff9e45"/>
+        </g>
+      </g>
+    </g>
+    <g class="vapor">
+      <path d="{{FLIGHT}}" mask="url(#tail)" fill="none" stroke="url(#trail)" stroke-linecap="round" stroke-width="1.5" stroke-dasharray="3 6"/>
+    </g>
+    <g class="plane">
+      <g class="plane-paper">
+        <path class="wings" d="M26 0L-25 -18 -12 0Z" fill="url(#paper)"/>
+        <path class="keel" d="M26 0L-12 0 -13 13Z" fill="#e58a31"/>
+        <path class="keel" d="M26 0L-13 13 -9 3Z" fill="#9e471f"/>
+        <path class="wings" d="M26 0L-12 0 -21 19Z" fill="url(#fold)"/>
+        <path class="wings" d="M26 0L-12 0 -14 3Z" fill="#fff4bd"/>
+      </g>
+    </g>
+    <use href="#name" y="5" fill="#000824" opacity=".8" filter="url(#shadow)"/>
+    <use href="#name" y="1.7" fill="#ba9675"/>
+    <use href="#name" fill="url(#paper)"/>
+    <g transform="translate(53 220)">
+      <path d="M0 8.5C-1 7.6 -7 .8 -7 -2.7A7 7 0 1 1 7 -2.7C7 .8 1 7.6 0 8.5Z" fill="#ffbd62"/>
+      <circle cy="-2.5" r="2.7" fill="#082153"/>
+    </g>
+    <path fill="#fff1d2" d="{{LOCATION}}"/>
+    <rect x=".5" y=".5" width="899" height="299" rx="17.5" fill="none" stroke="#c2dbff" stroke-opacity=".18"/>
+  </g>
+</svg>
